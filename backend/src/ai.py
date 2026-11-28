@@ -1673,11 +1673,12 @@ def _generate_heuristic_transcript_analysis(
         return TranscriptAnalysis(
             most_relevant_segments=[],
             summary="No transcript segments found",
-            key_topics=["Gaming", "Highlights"],
+            key_topics=["Highlights", "Key Moments"],
         )
 
+    bounds = clip_duration(clip_length)
+    target_clip_len = bounds.ideal_minimum
     total_duration = max(1, lines[-1]["end_seconds"] - lines[0]["start_seconds"])
-    target_clip_len = 35  # seconds
 
     num_clips = min(6, max(3, int(total_duration // 100)))
     segments: List[TranscriptSegment] = []
@@ -1705,7 +1706,7 @@ def _generate_heuristic_transcript_analysis(
             text_content = " ".join(l["text"] for l in seg_lines)
 
             words = text_content.split()
-            hook_title = " ".join(words[:6]) if len(words) >= 3 else f"Live Highlight #{i}"
+            hook_title = " ".join(words[:6]) if len(words) >= 3 else f"Highlight #{i}"
 
             segments.append(
                 TranscriptSegment(
@@ -1713,7 +1714,7 @@ def _generate_heuristic_transcript_analysis(
                     end_time=e_time,
                     text=text_content,
                     relevance_score=max(0.70, round(0.95 - (i * 0.03), 2)),
-                    reasoning=f"High-energy gaming highlight segment at {s_time}",
+                    reasoning=f"Engaging highlight segment at {s_time}",
                     hook_title=hook_title[:50],
                     virality=ViralityAnalysis(
                         hook_score=22,
@@ -1722,15 +1723,15 @@ def _generate_heuristic_transcript_analysis(
                         shareability_score=22,
                         total_score=85,
                         hook_type="statement",
-                        virality_reasoning="High-retention reaction and gameplay highlight",
+                        virality_reasoning="High-retention highlight segment",
                     ),
                 )
             )
 
     return TranscriptAnalysis(
         most_relevant_segments=segments,
-        summary="High-energy clips extracted from the live stream gameplay",
-        key_topics=["Gaming", "IShowSpeed", "GTA 6 Gameplay", "Stream Highlights"],
+        summary="Key highlight segments extracted from the transcript",
+        key_topics=["Highlights", "Key Moments", "Clips"],
     )
 
 
