@@ -1827,12 +1827,8 @@ async def get_most_relevant_parts_by_transcript(
         return final_analysis
 
     except Exception as e:
-        logger.warning(f"Error during AI transcript analysis: {e}. Falling back to heuristic highlights.")
-        try:
-            return _generate_heuristic_transcript_analysis(transcript, clip_length)
-        except Exception as fallback_err:
-            logger.error(f"Heuristic fallback also failed: {fallback_err}")
-            raise RuntimeError(f"Transcript analysis failed: {str(e)}") from e
+        logger.error(f"Error in transcript analysis: {e}")
+        raise RuntimeError(f"Transcript analysis failed: {str(e)}") from e
 
 
 def get_most_relevant_parts_sync(transcript: str) -> TranscriptAnalysis:
