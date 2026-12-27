@@ -145,6 +145,7 @@ it("re-reads the session past the cookie cache and enables Allow once verified",
 });
 
 it("checks again when the tab regains focus after verifying elsewhere", async () => {
+  Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
   const fetchMock = vi.fn()
     .mockResolvedValueOnce(respond(200, { ...REQUEST, email_verified: false }))
     .mockResolvedValueOnce(respond(200, REQUEST));
