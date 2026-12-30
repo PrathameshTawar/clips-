@@ -3,7 +3,7 @@
 # It shares PostgreSQL, Redis and the media bucket with the application host
 # and nothing else: no upload, clip or font volume is mounted from there.
 # Everything under /app/uploads is this machine's own scratch space.
-name: supoclip-render
+name: reelloom-render
 services:
   worker:
     # The same backend release the API runs. No source bind mount.
@@ -21,7 +21,7 @@ services:
     environment:
       PYTHONPATH: /app
       PYTHONUNBUFFERED: "1"
-      SUPOCLIP_SERVICE: worker
+      REELLOOM_SERVICE: worker
       TEMP_DIR: /app/uploads
       # Required: with local storage a worker can only serve the API from a shared disk.
       MEDIA_STORAGE: s3
