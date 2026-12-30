@@ -33,7 +33,6 @@ export function SiteFooter() {
           <p className="text-sm font-medium">{t("footer.columns.product")}</p>
           <ul className="mt-4 space-y-2.5 text-xs text-muted-foreground">
             <li><Link href="/demo" className={linkClassName}>Demo</Link></li>
-            <li><Link href="/#pricing" className={linkClassName}>Pricing</Link></li>
             <li><Link href="/faq" className={linkClassName}>FAQ</Link></li>
             <li><Link href="/changelog" className={linkClassName}>Changelog</Link></li>
             <li><Link href="/status" className={linkClassName}>Status</Link></li>
