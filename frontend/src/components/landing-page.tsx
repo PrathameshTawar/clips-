@@ -6,7 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   ExternalLink,
   Github,
@@ -32,8 +31,6 @@ import { VIDEO_SOURCE_LABELS, VideoSourceIcon } from "@/components/video-source-
 import { isLandingOnlyModeEnabled } from "@/lib/app-flags";
 import { GITHUB_URL, HOSTED_APP_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-type Translate = (key: string, values?: Record<string, string | number>) => string;
 
 const NAV_LINKS = [
   { href: "#features", key: "features" },

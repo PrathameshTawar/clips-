@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -16,7 +17,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5">
-            <img src="/icon.svg" alt={SITE_NAME} width={24} height={24} className="rounded-md" />
+            <Image src="/icon.svg" alt={SITE_NAME} width={24} height={24} className="rounded-md" />
             <span className="text-sm font-semibold tracking-tight" style={{ fontFamily: "var(--font-display), system-ui" }}>
               {SITE_NAME}
             </span>
