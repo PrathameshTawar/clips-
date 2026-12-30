@@ -31,7 +31,7 @@ Client = Literal["web", "ios", "api_key", "mcp"]
 SourceKind = Literal["youtube", "twitch", "kick", "upload", "video_url", "unknown"]
 
 UPLOAD_URL_PREFIX = "upload://"
-MCP_USER_AGENT_PREFIX = "supoclip-mcp"
+MCP_USER_AGENT_PREFIX = "reelloom-mcp"
 
 
 def capture_event(
