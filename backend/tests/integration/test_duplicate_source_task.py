@@ -18,9 +18,9 @@ def headers_for(user_id: str) -> dict[str, str]:
         b"test-backend-auth-secret", f"{user_id}:{timestamp}".encode(), hashlib.sha256
     ).hexdigest()
     return {
-        "x-supoclip-user-id": user_id,
-        "x-supoclip-ts": timestamp,
-        "x-supoclip-signature": signature,
+        "x-reelloom-user-id": user_id,
+        "x-reelloom-ts": timestamp,
+        "x-reelloom-signature": signature,
     }
 
 
