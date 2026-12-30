@@ -323,7 +323,7 @@ export function Inspector({
                   onClick={() => {
                     try {
                       localStorage.setItem(
-                        "supoclip-caption-style",
+                        "reelloom-caption-style",
                         JSON.stringify(doc.captions),
                       );
                       toast.success(t("captions.saved"));
@@ -341,7 +341,7 @@ export function Inspector({
                   onClick={() => {
                     try {
                       const style = JSON.parse(
-                        localStorage.getItem("supoclip-caption-style") ||
+                        localStorage.getItem("reelloom-caption-style") ||
                           "null",
                       );
                       if (style?.font && style?.size) caption(style);
