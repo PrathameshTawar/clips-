@@ -314,7 +314,7 @@ export async function handleMigrationEvent(
   )
     return false;
   if (isBillingRiskEvent(event)) {
-    if (!risk || risk.charge.metadata.shiori_kind === "usage_topup") return false;
+    if (!risk || risk.charge.metadata.reelloom_kind === "usage_topup") return false;
     const affected = accountId === record.source.accountId ? record.source : record.destination;
     if (!risk.subscriptionId || risk.subscriptionId !== affected?.subscriptionId) return true;
     await dependencies.store.commit(record, {

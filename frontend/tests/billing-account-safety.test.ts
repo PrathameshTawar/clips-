@@ -294,7 +294,7 @@ describe("charge graph risk ownership", () => {
   });
   test("one-off top-ups never resolve to the customer's ongoing subscription", async () => {
     const topupCharge = await sdk.charges.retrieve("ch_owned");
-    charges.mockResolvedValue({ ...topupCharge, metadata: { shiori_kind: "usage_topup" } });
+    charges.mockResolvedValue({ ...topupCharge, metadata: { reelloom_kind: "usage_topup" } });
     expect(
       await resolveBillingRisk(event("charge.refunded"), sdk),
     ).toMatchObject({ customerId: "cus_owned" });
