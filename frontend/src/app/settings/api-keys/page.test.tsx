@@ -75,10 +75,10 @@ it("shows MCP setup with only the URL in the URL field, filled with a new key", 
     options?.method === "POST" ? { api_key: { key: "sk_only-once" } } : { api_keys: [] }
   ), { status: 200 }));
   render(<ApiKeysPage />);
-  expect(screen.getByText("https://mcp.supoclip.com/mcp")).toBeInTheDocument();
-  expect(screen.getByText('claude mcp add --transport http supoclip https://mcp.supoclip.com/mcp --header "Authorization: Bearer sk_..."')).toBeInTheDocument();
+  expect(screen.getByText("https://mcp.reelloom.example.com/mcp")).toBeInTheDocument();
+  expect(screen.getByText('claude mcp add --transport http reelloom https://mcp.reelloom.example.com/mcp --header "Authorization: Bearer sk_..."')).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /^Create$/ }));
-  await screen.findByText('claude mcp add --transport http supoclip https://mcp.supoclip.com/mcp --header "Authorization: Bearer sk_only-once"');
+  await screen.findByText('claude mcp add --transport http reelloom https://mcp.reelloom.example.com/mcp --header "Authorization: Bearer sk_only-once"');
   expect(screen.getByText("Authorization: Bearer sk_only-once")).toBeInTheDocument();
 });
 
