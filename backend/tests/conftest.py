@@ -125,9 +125,9 @@ def auth_headers():
     ).hexdigest()
 
     return {
-        "x-supoclip-user-id": user_id,
-        "x-supoclip-ts": timestamp,
-        "x-supoclip-signature": signature,
+        "x-reelloom-user-id": user_id,
+        "x-reelloom-ts": timestamp,
+        "x-reelloom-signature": signature,
     }
 
 
