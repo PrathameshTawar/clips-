@@ -33,7 +33,7 @@ jobs:
       - name: Build the deployable image with refreshed base layers
         run: >-
           docker build --pull ${{ matrix.options }}
-          --tag supoclip-security:${{ matrix.service }}
+          --tag reelloom-security:${{ matrix.service }}
           --file ${{ matrix.service }}/Dockerfile ${{ matrix.context }}
       - name: Scan for vulnerabilities (informational)
         run: >-
@@ -42,4 +42,4 @@ jobs:
           aquasec/trivy:0.76.1 image
           --scanners vuln --severity CRITICAL --ignore-unfixed
           --exit-code 0 --timeout 15m
-          supoclip-security:${{ matrix.service }}
+          reelloom-security:${{ matrix.service }}
