@@ -29,13 +29,13 @@ This guide covers the recommended Docker setup, local development mode, and the 
 
 ## Recommended Setup: Docker
 
-Docker is the intended path for running SupoClip because it starts the frontend, backend, worker, PostgreSQL, and Redis together with the expected wiring.
+Docker is the intended path for running ReelLoom because it starts the frontend, backend, worker, PostgreSQL, and Redis together with the expected wiring.
 
 ### 1. Clone the repository
 
 ```bash
 git clone <your-repo-url>
-cd supoclip
+cd reelloom
 ```
 
 ### 2. Create a local environment file
@@ -82,11 +82,11 @@ docker-compose ps
 
 You should see these services:
 
-- `supoclip-frontend`
-- `supoclip-backend`
-- `supoclip-worker`
-- `supoclip-postgres`
-- `supoclip-redis`
+- `reelloom-frontend`
+- `reelloom-backend`
+- `reelloom-worker`
+- `reelloom-postgres`
+- `reelloom-redis`
 
 ### 5. Open the application
 
@@ -150,7 +150,7 @@ The default Compose stack contains five services:
 - `worker`
   - ARQ background worker
   - Processes long-running video jobs from Redis
-  - Also starts the cron worker (`EMBED_CRON_WORKER=1`) so scheduled jobs use queue `supoclip_cron` and do not wait behind renders
+  - Also starts the cron worker (`EMBED_CRON_WORKER=1`) so scheduled jobs use queue `reelloom_cron` and do not wait behind renders
 - `cron-worker` (optional, Compose profile `cron`)
   - Same cron process on its own. Set `EMBED_CRON_WORKER=0` on the worker when using it. A normal `docker compose up` of backend, worker, and frontend does not start this service
 - `postgres`
@@ -211,7 +211,7 @@ pnpm run dev
 
 ## Data and Volumes
 
-With Docker, SupoClip stores persistent data in named volumes:
+With Docker, ReelLoom stores persistent data in named volumes:
 
 - `postgres_data`
 - `redis_data`
@@ -225,7 +225,7 @@ The backend also mounts these local directories:
 
 ## Hosted Mode Versus Self-Hosted Mode
 
-SupoClip defaults to self-host mode:
+ReelLoom defaults to self-host mode:
 
 ```env
 SELF_HOST=true

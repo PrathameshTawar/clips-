@@ -5,7 +5,7 @@ PostgreSQL and Redis. It needs a connection to PostgreSQL, Redis and the media
 bucket. It does not need any disk from the application host: no NFS, no
 synchronized folders.
 
-Workers on any number of machines consume the same queue (`supoclip_tasks`).
+Workers on any number of machines consume the same queue (`reelloom_tasks`).
 Any of them may receive a generation, an editor preparation, an export, a
 combine or a social publish.
 
@@ -93,12 +93,12 @@ to YouTube.
 
 - The API, including clip trim, split, merge, caption edits and ZIP downloads,
   which it performs itself.
-- The scheduler (`supoclip_cron`). Run it on the application host, embedded in
+- The scheduler (`reelloom_cron`). Run it on the application host, embedded in
   that host's worker (`EMBED_CRON_WORKER=1`) or as the `cron-worker` service.
   Uploads and fonts are written to that machine's disk first, and the scheduler
   is what copies leftovers to the bucket. Workers elsewhere set
   `EMBED_CRON_WORKER=0`.
-- The AI worker (`supoclip_ai`).
+- The AI worker (`reelloom_ai`).
 
 ## Running a worker
 
@@ -106,11 +106,11 @@ to YouTube.
 directory and no shared mounts.
 
 ```sh
-install -m 600 deploy/render-worker/.env.example /etc/supoclip/render-compose.env
+install -m 600 deploy/render-worker/.env.example /etc/reelloom/render-compose.env
 # Fill in the values, and put service credentials in the file WORKER_ENV_FILE names.
-docker compose --env-file /etc/supoclip/render-compose.env \
+docker compose --env-file /etc/reelloom/render-compose.env \
   -f deploy/render-worker/compose.yml up -d --no-build
-docker compose --env-file /etc/supoclip/render-compose.env \
+docker compose --env-file /etc/reelloom/render-compose.env \
   -f deploy/render-worker/compose.yml logs --tail 50 worker
 ```
 
