@@ -5,13 +5,13 @@
  * has not confirmed yet (a closed tab, a lost connection) and keeps a short
  * undo history across reloads. Earlier releases kept every opened clip's
  * full 50-step history forever, which filled the browser's storage for
- * SupoClip. Now each copy is bounded, and copies the server already has are
+ * ReelLoom. Now each copy is bounded, and copies the server already has are
  * kept only for the few most recently edited clips. A copy with unsaved
  * changes is never removed to make room.
  */
 import type { EditDocument } from "./document";
 
-export const DRAFT_CACHE_PREFIX = "supoclip-editor:";
+export const DRAFT_CACHE_PREFIX = "reelloom-editor:";
 /** Undo steps kept in the browser; the in-memory history is longer. */
 export const CACHED_HISTORY_STEPS = 10;
 /** A copy larger than this keeps fewer undo steps (characters of JSON). */
