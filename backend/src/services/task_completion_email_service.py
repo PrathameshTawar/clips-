@@ -71,7 +71,7 @@ class TaskCompletionEmailService:
         task_url = f"{self.app_url}/tasks/{task_id}"
         clips_label = f"{clips_count} clip" if clips_count == 1 else f"{clips_count} clips"
         safe_source_title = escape(source_title.strip()) if source_title else "your video"
-        subject = "Your SupoClip clips are ready"
+        subject = "Your ReelLoom clips are ready"
         # What the generation made, as (headline, plain-text headline, count line).
         headline_html = f"Your clips for <strong>{safe_source_title}</strong> are ready."
         headline_text = f"Your clips for {source_title or 'your video'} are ready."
@@ -114,7 +114,7 @@ class TaskCompletionEmailService:
                 f"<p>{escape(count_line)}</p>"
                 + self._clip_previews_html(previews, task_url)
                 + email_button(task_url, link_label)
-                + "<p>Team SupoClip</p>"
+                + "<p>Team ReelLoom</p>"
             ),
             text=(
                 f"Hi {first_name},\n\n"
@@ -123,11 +123,11 @@ class TaskCompletionEmailService:
                 + "".join(f"- {title}\n" for title in clip_titles)
                 + ("\n" if clip_titles else "")
                 + f"{link_label}: {task_url}\n\n"
-                "Team SupoClip"
+                "Team ReelLoom"
             ),
             inline_images=(
-                ((InlineImage("source@supoclip", previews.source),) if previews.source else ())
-                + tuple(InlineImage(f"clip{i}@supoclip", clip.image) for i, clip in enumerate(previews.clips))
+                ((InlineImage("source@reelloom", previews.source),) if previews.source else ())
+                + tuple(InlineImage(f"clip{i}@reelloom", clip.image) for i, clip in enumerate(previews.clips))
             ),
         )
 
@@ -139,7 +139,7 @@ class TaskCompletionEmailService:
             return ""
         return (
             f'<a style="display:block;margin:0 0 24px;" href="{escape(task_url)}" target="_blank">'
-            f'<img src="cid:source@supoclip" width="{_SOURCE_WIDTH}" '
+            f'<img src="cid:source@reelloom" width="{_SOURCE_WIDTH}" '
             f'alt="{escape((source_title or "").strip() or "Your video")}" '
             f'style="display:block;width:100%;max-width:{_SOURCE_WIDTH}px;height:auto;border:0;border-radius:8px;"></a>'
         )
@@ -160,7 +160,7 @@ class TaskCompletionEmailService:
                 # Percentage cells so three clips shrink to fit narrow phone screens.
                 f'<td width="33%" valign="top" style="width:33%;padding:0 10px 0 0;">'
                 f'<a style="display:block;" href="{escape(task_url)}" target="_blank">'
-                f'<img src="cid:clip{i}@supoclip" width="{_CLIP_WIDTH}" '
+                f'<img src="cid:clip{i}@reelloom" width="{_CLIP_WIDTH}" '
                 f'alt="{escape((clip.title or "").strip() or f"Clip {i + 1}")}" '
                 f'style="display:block;width:100%;max-width:{_CLIP_WIDTH}px;height:auto;border:0;border-radius:8px;"></a>'
                 f"{title}</td>"
