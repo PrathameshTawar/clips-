@@ -231,7 +231,7 @@ export default function LandingPage() {
               className="relative"
               style={{ animation: "landing-fade-in-up 0.85s ease-out 0.2s both" }}
             >
-              <div className="overflow-hidden rounded-[26px] border border-border/80 bg-card shadow-2xl">
+              <div className="relative overflow-hidden rounded-[26px] border border-border/80 bg-card shadow-2xl">
                 <Image
                   src="/images/hero-studio.jpg"
                   alt="ReelLoom AI video clipping studio"
@@ -240,6 +240,13 @@ export default function LandingPage() {
                   className="h-auto w-full object-cover"
                   priority
                 />
+                <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-3 text-xs text-white backdrop-blur-md">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-emerald-400" />
+                    <span className="font-semibold tracking-tight">ReelLoom Studio</span>
+                  </div>
+                  <span className="text-white/75">9:16 Smart Framing • Word Captions</span>
+                </div>
               </div>
             </div>
           </div>

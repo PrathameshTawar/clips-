@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { intlLocale } from "@/i18n/config";
-import { COMPANY_NAME, COMPANY_REGISTERED_ADDRESS, COMPANY_REGISTRATION_NUMBER, HOSTED_APP_URL, getSiteUrl } from "@/lib/site";
+import { COMPANY_NAME, COMPANY_REGISTERED_ADDRESS, COMPANY_REGISTRATION_NUMBER, getSiteUrl } from "@/lib/site";
 
 const LAST_UPDATED = "2026-10-31";
 const CONTACT_EMAIL = "support@reelloom.example.com";
@@ -66,12 +65,11 @@ export default async function TermsOfServicePage() {
               ReelLoom
             </span>
           </Link>
-          <a href={HOSTED_APP_URL} target="_blank" rel="noopener noreferrer">
+          <Link href="/">
             <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
               {t("hostedApp")}
-              <ExternalLink className="h-3.5 w-3.5" />
             </Button>
-          </a>
+          </Link>
         </div>
       </header>
 
@@ -81,7 +79,7 @@ export default async function TermsOfServicePage() {
             className="text-4xl font-extrabold tracking-tight sm:text-5xl"
             style={{ fontFamily: "var(--font-syne), var(--font-geist-sans), system-ui" }}
           >
-            ReelLoom.com {t("terms.title")}
+            ReelLoom {t("terms.title")}
           </h1>
           <p className="text-sm text-muted-foreground">{t("lastUpdated", { date: updated })}</p>
           <p className="rounded-lg border bg-muted/40 px-4 py-3 text-sm leading-6 text-muted-foreground">
