@@ -171,7 +171,7 @@ function Sidebar({ active }: { active: "create" | "library" }) {
       </div>
       <div className="mt-auto w-full pb-3">
         <div className="flex items-center gap-2 rounded-lg px-1.5 py-1">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-amber-400 text-xs font-semibold text-white">Y</span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-emerald-500 text-xs font-semibold text-white">Y</span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate text-sm font-medium">{t("user.creator")}</p>
             <p className="truncate text-xs text-muted-foreground">{ACCOUNT_EMAIL}</p>
