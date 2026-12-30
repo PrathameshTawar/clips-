@@ -158,7 +158,7 @@ def emoji_rendering_supported() -> bool:
 
     result = False
     try:
-        with tempfile.TemporaryDirectory(prefix="supoclip_emojiprobe_") as probe_dir:
+        with tempfile.TemporaryDirectory(prefix="reelloom_emojiprobe_") as probe_dir:
             root = Path(probe_dir)
             ass = root / "probe.ass"
             frame = root / "probe.png"
@@ -577,7 +577,7 @@ def build_assemblyai_ass_subtitles(
 ) -> bool:
     """Generate animated word-synced ASS subtitles from cached AssemblyAI words.
 
-    Renders OpusClip-style captions: a per-word active highlight that pops, an
+    Renders other clipping tools-style captions: a per-word active highlight that pops, an
     accent colour on emphasised power/keyword words, contextual emojis, a thick
     scaled outline + drop shadow, and an optional pill behind the active word.
     When ``hook_title`` is set, an AI-written headline is burned into the top
