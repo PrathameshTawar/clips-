@@ -23,7 +23,6 @@ import { HeroStage, SourceStickers } from "@/components/landing/hero-stage";
 import { ProductFilm } from "@/components/landing/product-film";
 import { PublishSection } from "@/components/landing/publish-section";
 import { Reveal, SectionHeading } from "@/components/landing/reveal";
-import { CreatorOfferBanner } from "@/components/marketing/creator-offer-banner";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SocialProviderIcon } from "@/components/social-provider-icon";
 import { Button } from "@/components/ui/button";
@@ -78,8 +77,6 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {authEnabled && <CreatorOfferBanner />}
-
       {/* ─── NAV ─── */}
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
         <nav
@@ -174,59 +171,77 @@ export default function LandingPage() {
       </header>
 
       {/* ─── HERO ─── */}
-      <section className="relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+      <section className="relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-36">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.035] [background-image:radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
+          className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]"
         />
 
         <div className="relative mx-auto max-w-6xl px-6">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+            <div className="text-center lg:text-left">
+              <div
+                className="mb-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
+                style={{ animation: "landing-fade-in-up 0.7s ease-out both" }}
+              >
+                <Announcements landing />
+              </div>
+
+              <div style={{ animation: "landing-fade-in-up 0.7s ease-out 0.04s both" }}>
+                <SourceStickers className="mb-6 lg:justify-start" />
+              </div>
+
+              <h1
+                className="font-display text-[2.65rem] font-bold leading-[0.98] tracking-[-0.035em] text-balance sm:text-5xl lg:text-[4.25rem]"
+                style={{ animation: "landing-fade-in-up 0.7s ease-out 0.08s both" }}
+              >
+                {t("hero.titleLine1")}
+                <br />
+                <span className="text-brand">{t("hero.titleLine2")}</span>
+              </h1>
+
+              <p
+                className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg lg:mx-0"
+                style={{ animation: "landing-fade-in-up 0.7s ease-out 0.16s both" }}
+              >
+                {t("hero.body")}
+              </p>
+
+              <div
+                className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+                style={{ animation: "landing-fade-in-up 0.7s ease-out 0.24s both" }}
+              >
+                <PrimaryCta authEnabled={authEnabled} label={t("hero.startClipping")} hostedLabel={t("hero.useHosted")} className="bg-brand text-brand-foreground hover:bg-brand/90" />
+                <Button asChild variant="outline" size="lg" className="h-12 rounded-full bg-background px-7 text-sm">
+                  <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                    <Github className="size-4" />
+                    {t("hero.viewSource")}
+                  </a>
+                </Button>
+              </div>
+              <p
+                className="mt-4 text-xs text-muted-foreground"
+                style={{ animation: "landing-fade-in-up 0.7s ease-out 0.3s both" }}
+              >
+                {t("hero.badge")}
+              </p>
+            </div>
+
             <div
-              className="mb-8 flex flex-wrap items-center justify-center gap-2"
-              style={{ animation: "landing-fade-in-up 0.7s ease-out both" }}
+              className="relative"
+              style={{ animation: "landing-fade-in-up 0.85s ease-out 0.2s both" }}
             >
-              <Announcements landing />
+              <div className="overflow-hidden rounded-[26px] border border-border/80 bg-card shadow-2xl">
+                <Image
+                  src="/images/hero-studio.jpg"
+                  alt="ReelLoom AI video clipping studio"
+                  width={1600}
+                  height={900}
+                  className="h-auto w-full object-cover"
+                  priority
+                />
+              </div>
             </div>
-
-            <div style={{ animation: "landing-fade-in-up 0.7s ease-out 0.04s both" }}>
-              <SourceStickers className="mb-8" />
-            </div>
-
-            <h1
-              className="font-display text-[2.75rem] font-bold leading-[0.98] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[5.5rem]"
-              style={{ animation: "landing-fade-in-up 0.7s ease-out 0.08s both" }}
-            >
-              {t("hero.titleLine1")}
-              <br />
-              <span className="text-muted-foreground/70">{t("hero.titleLine2")}</span>
-            </h1>
-
-            <p
-              className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg"
-              style={{ animation: "landing-fade-in-up 0.7s ease-out 0.16s both" }}
-            >
-              {t("hero.body")}
-            </p>
-
-            <div
-              className="mt-9 flex flex-wrap items-center justify-center gap-3"
-              style={{ animation: "landing-fade-in-up 0.7s ease-out 0.24s both" }}
-            >
-              <PrimaryCta authEnabled={authEnabled} label={t("hero.startClipping")} hostedLabel={t("hero.useHosted")} />
-              <Button asChild variant="outline" size="lg" className="h-12 rounded-full bg-background px-7 text-sm">
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                  <Github className="size-4" />
-                  {t("hero.viewSource")}
-                </a>
-              </Button>
-            </div>
-            <p
-              className="mt-4 text-xs text-muted-foreground"
-              style={{ animation: "landing-fade-in-up 0.7s ease-out 0.3s both" }}
-            >
-              {t("hero.badge")}
-            </p>
           </div>
 
           <div className="mt-16 md:mt-20" style={{ animation: "landing-fade-in-up 0.9s ease-out 0.35s both" }}>
@@ -273,24 +288,6 @@ export default function LandingPage() {
           <SectionHeading eyebrow={t("steps.eyebrow")} title={t("steps.title")} align="left" />
           <Reveal className="mt-14">
             <ProductFilm />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ─── STUDIO SHOWCASE ─── */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal>
-            <div className="overflow-hidden rounded-[26px] border bg-card shadow-xl">
-              <Image
-                src="/images/hero-studio.jpg"
-                alt="ReelLoom AI video clipping studio"
-                width={1600}
-                height={900}
-                className="h-auto w-full object-cover"
-                priority
-              />
-            </div>
           </Reveal>
         </div>
       </section>
