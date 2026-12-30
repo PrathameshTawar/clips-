@@ -4,13 +4,11 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, Captions, ExternalLink, Github, Info, ScanFace, Sparkles, Type, Youtube } from "lucide-react";
 
-import { RelatedGuides } from "@/components/marketing/related-guides";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { intlLocale } from "@/i18n/config";
 import { DEMO_CLIPS, DEMO_PUBLISHED_AT, DEMO_SOURCE, getDemoSourceMomentUrl } from "@/lib/demo";
-import { SELF_HOSTING_GUIDE_HREF } from "@/lib/marketing-links";
 import { GITHUB_URL, getSiteUrl } from "@/lib/site";
 
 const pipelineIcons = [Type, Sparkles, Captions, ScanFace];
@@ -29,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: "SupoClip",
+      siteName: "ReelLoom",
       type: "website",
       videos: DEMO_CLIPS.map((clip) => ({ url: `${getSiteUrl()}${clip.src}`, width: 540, height: 960, type: "video/mp4" })),
     },
@@ -50,7 +48,7 @@ export default async function DemoPage() {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "SupoClip", item: siteUrl },
+          { "@type": "ListItem", position: 1, name: "ReelLoom", item: siteUrl },
           { "@type": "ListItem", position: 2, name: t("demo.badge"), item: `${siteUrl}/demo` },
         ],
       },
@@ -73,8 +71,8 @@ export default async function DemoPage() {
       <header className="border-b bg-background/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="rounded-lg dark:invert" />
-            <span className="text-lg font-bold tracking-tight">SupoClip</span>
+            <Image src="/icon.svg" alt="ReelLoom" width={24} height={24} className="rounded-lg dark:invert" />
+            <span className="text-lg font-bold tracking-tight">ReelLoom</span>
           </Link>
           <nav className="flex items-center gap-2" aria-label={t("chrome.primaryNav")}>
             <Link href="/blog"><Button variant="ghost" size="sm">{t("chrome.blog")}</Button></Link>
@@ -158,10 +156,10 @@ export default async function DemoPage() {
           <p className="mt-6 text-sm leading-7 text-muted-foreground">
             {t.rich("demo.pipelineNote", {
               selfHost: (chunks) => (
-                <Link href={SELF_HOSTING_GUIDE_HREF} className="font-medium text-foreground underline underline-offset-4">{chunks}</Link>
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4">{chunks}</a>
               ),
               guide: (chunks) => (
-                <Link href="/ai-video-clipper" className="font-medium text-foreground underline underline-offset-4">{chunks}</Link>
+                <Link href="/faq" className="font-medium text-foreground underline underline-offset-4">{chunks}</Link>
               ),
             })}
           </p>
@@ -179,10 +177,6 @@ export default async function DemoPage() {
             </a>
           </div>
         </section>
-
-        <div className="mt-16 border-t pt-12">
-          <RelatedGuides href="/demo" />
-        </div>
       </div>
       <SiteFooter />
     </main>
