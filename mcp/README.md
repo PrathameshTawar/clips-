@@ -1,40 +1,40 @@
-# SupoClip MCP Server
+# ReelLoom MCP Server
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for
-[SupoClip](https://supoclip.com) — turn long-form videos (YouTube links or
+[ReelLoom](https://reelloom.example.com) — turn long-form videos (YouTube links or
 direct URLs) into short, vertical, subtitled viral clips from any MCP client
 (Claude Desktop, Claude Code, Cursor, etc.).
 
-By default it talks to the **official hosted SupoClip API** at
-`https://api.supoclip.com`. Point it at your own deployment by setting
-`SUPOCLIP_API_URL`.
+By default it talks to the **official hosted ReelLoom API** at
+`https://api.reelloom.example.com`. Point it at your own deployment by setting
+`REELLOOM_API_URL`.
 
 ## What it can do
 
 | Tool | Auth | Description |
 |------|:----:|-------------|
-| `supoclip_health` | – | API status + how this server is configured |
-| `supoclip_list_caption_templates` | – | Available caption styles (default, hormozi, mrbeast, …) |
-| `supoclip_list_transitions` | – | Available transition effects |
-| `supoclip_broll_status` | – | Whether B-roll overlays are configured |
-| `supoclip_list_fonts` | ✓ | Subtitle fonts available to your account |
-| `supoclip_billing_summary` | ✓ | Plan, usage and remaining quota |
-| `supoclip_list_workflows` | ✓ | What your account can make (highlights, series, topic, recap, trailer) and each one's limits |
-| `supoclip_create_clip_task` | ✓ | Start clipping a video → returns a `task_id`; `workflow` picks what to make |
-| `supoclip_list_tasks` | ✓ | List your tasks |
-| `supoclip_get_task` | ✓ | Task status, progress and clips |
-| `supoclip_wait_for_task` | ✓ | Poll until a task finishes |
-| `supoclip_list_clips` | ✓ | List a task's generated clips |
-| `supoclip_download_clip` | ✓ | Save a clip's MP4 to disk |
-| `supoclip_export_clip` | ✓ | Re-encode + save with a platform preset (tiktok/reels/shorts) |
-| `supoclip_cancel_task` / `supoclip_resume_task` / `supoclip_delete_task` | ✓ | Manage tasks |
+| `reelloom_health` | – | API status + how this server is configured |
+| `reelloom_list_caption_templates` | – | Available caption styles (default, hormozi, mrbeast, …) |
+| `reelloom_list_transitions` | – | Available transition effects |
+| `reelloom_broll_status` | – | Whether B-roll overlays are configured |
+| `reelloom_list_fonts` | ✓ | Subtitle fonts available to your account |
+| `reelloom_billing_summary` | ✓ | Plan, usage and remaining quota |
+| `reelloom_list_workflows` | ✓ | What your account can make (highlights, series, topic, recap, trailer) and each one's limits |
+| `reelloom_create_clip_task` | ✓ | Start clipping a video → returns a `task_id`; `workflow` picks what to make |
+| `reelloom_list_tasks` | ✓ | List your tasks |
+| `reelloom_get_task` | ✓ | Task status, progress and clips |
+| `reelloom_wait_for_task` | ✓ | Poll until a task finishes |
+| `reelloom_list_clips` | ✓ | List a task's generated clips |
+| `reelloom_download_clip` | ✓ | Save a clip's MP4 to disk |
+| `reelloom_export_clip` | ✓ | Re-encode + save with a platform preset (tiktok/reels/shorts) |
+| `reelloom_cancel_task` / `reelloom_resume_task` / `reelloom_delete_task` | ✓ | Manage tasks |
 
 Tools marked ✓ require an API key (or self-host credentials, see below).
 
 ## Getting an API key
 
-1. Sign in at [supoclip.com](https://www.supoclip.com).
-2. Go to [**Settings → API Keys**](https://www.supoclip.com/settings/api-keys).
+1. Sign in at [reelloom.example.com](https://reelloom.example.com).
+2. Go to [**Settings → API Keys**](https://reelloom.example.com/settings/api-keys).
 3. Create a key and copy it (it's shown only once). It looks like `sk_…`.
 
 Making clips needs a paid plan (Pro or Creator). On a free account the
@@ -43,22 +43,22 @@ link instead of a clip.
 
 ## Connect to the hosted server
 
-The hosted server is at `https://mcp.supoclip.com/mcp` (Streamable HTTP). Send
+The hosted server is at `https://mcp.reelloom.example.com/mcp` (Streamable HTTP). Send
 your key in the `Authorization` header. In every example below, replace
 `sk_...` with your own key, and put **only the URL** in a client's URL field.
 
 ### claude.ai, ChatGPT and other apps with custom connectors
 
-Add `https://mcp.supoclip.com/mcp` as a custom connector. The app sends you to
-supoclip.com to sign in and allow access; no key to copy. Allowing creates an
+Add `https://mcp.reelloom.example.com/mcp` as a custom connector. The app sends you to
+reelloom.example.com to sign in and allow access; no key to copy. Allowing creates an
 API key named after the app (for example "Claude connector"), listed at
-[Settings → API Keys](https://www.supoclip.com/settings/api-keys); revoke it
+[Settings → API Keys](https://reelloom.example.com/settings/api-keys); revoke it
 there to disconnect. The connection uses your plan's minutes like any key.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http supoclip https://mcp.supoclip.com/mcp --header "Authorization: Bearer sk_..."
+claude mcp add --transport http reelloom https://mcp.reelloom.example.com/mcp --header "Authorization: Bearer sk_..."
 ```
 
 ### Cursor, Windsurf and other clients with remote URL support
@@ -66,8 +66,8 @@ claude mcp add --transport http supoclip https://mcp.supoclip.com/mcp --header "
 ```json
 {
   "mcpServers": {
-    "supoclip": {
-      "url": "https://mcp.supoclip.com/mcp",
+    "reelloom": {
+      "url": "https://mcp.reelloom.example.com/mcp",
       "headers": {
         "Authorization": "Bearer sk_..."
       }
@@ -87,49 +87,49 @@ Node.js). Add to `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "supoclip": {
+    "reelloom": {
       "command": "npx",
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.supoclip.com/mcp",
+        "https://mcp.reelloom.example.com/mcp",
         "--header",
-        "Authorization:${SUPOCLIP_AUTH}"
+        "Authorization:${REELLOOM_AUTH}"
       ],
       "env": {
-        "SUPOCLIP_AUTH": "Bearer sk_..."
+        "REELLOOM_AUTH": "Bearer sk_..."
       }
     }
   }
 }
 ```
 
-On the hosted server, `supoclip_download_clip` and `supoclip_export_clip` save
+On the hosted server, `reelloom_download_clip` and `reelloom_export_clip` save
 files on the server, not on your computer. To get the MP4s locally, run the
 server locally (below) or download clips from the task page.
 
 ### Older clients that only speak SSE
 
-Use `https://mcp.supoclip.com/sse` as the URL, with the same
+Use `https://mcp.reelloom.example.com/sse` as the URL, with the same
 `Authorization: Bearer sk_...` header. Clients already configured with the
 `/sse` URL keep working; Streamable HTTP requests sent there are answered too.
 
 ### If it doesn't connect
 
-The server answers errors in plain words. `401` with "Missing SupoClip API
+The server answers errors in plain words. `401` with "Missing ReelLoom API
 key" means the header didn't arrive; "placeholder" means `sk_...` (or
-`sk_your_supoclip_api_key`) was not replaced with a real key; "invalid or was
+`sk_your_reelloom_api_key`) was not replaced with a real key; "invalid or was
 revoked" means the key was deleted, so create a new one. Opening
-`https://mcp.supoclip.com/` in a browser shows the endpoints and setup.
+`https://mcp.reelloom.example.com/` in a browser shows the endpoints and setup.
 
 ## Run it locally (stdio)
 
 Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/). Clips you
-download are saved on your machine (`SUPOCLIP_DOWNLOAD_DIR`).
+download are saved on your machine (`REELLOOM_DOWNLOAD_DIR`).
 
 ```bash
-claude mcp add supoclip -e SUPOCLIP_API_KEY=sk_... \
-  -- uvx --from "git+https://github.com/FujiwaraChoki/supoclip#subdirectory=mcp" supoclip-mcp
+claude mcp add reelloom -e REELLOOM_API_KEY=sk_... \
+  -- uvx --from "git+https://github.com/your-org/reelloom#subdirectory=mcp" reelloom-mcp
 ```
 
 Or in a client's JSON config:
@@ -137,19 +137,19 @@ Or in a client's JSON config:
 ```json
 {
   "mcpServers": {
-    "supoclip": {
+    "reelloom": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/FujiwaraChoki/supoclip#subdirectory=mcp", "supoclip-mcp"],
+      "args": ["--from", "git+https://github.com/your-org/reelloom#subdirectory=mcp", "reelloom-mcp"],
       "env": {
-        "SUPOCLIP_API_KEY": "sk_..."
+        "REELLOOM_API_KEY": "sk_..."
       }
     }
   }
 }
 ```
 
-From a checkout, use `"command": "uv", "args": ["--directory", "/absolute/path/to/supoclip/mcp", "run", "supoclip-mcp"]`
-instead. For a self-hosted backend, add `"SUPOCLIP_API_URL": "http://localhost:8000"` to `env`.
+From a checkout, use `"command": "uv", "args": ["--directory", "/absolute/path/to/reelloom/mcp", "run", "reelloom-mcp"]`
+instead. For a self-hosted backend, add `"REELLOOM_API_URL": "http://localhost:8000"` to `env`.
 
 ## Configuration
 
@@ -157,35 +157,35 @@ All configuration is via environment variables:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SUPOCLIP_API_KEY` | – | Your API key (stdio; recommended auth). |
-| `SUPOCLIP_API_URL` | `https://api.supoclip.com` | Backend base URL. Set for self-hosting. |
-| `SUPOCLIP_APP_URL` | `https://www.supoclip.com` | Web app, used in links to create keys and pick a plan. |
-| `SUPOCLIP_DOWNLOAD_DIR` | `./supoclip-downloads` | Where downloaded/exported clips are written. |
-| `SUPOCLIP_TIMEOUT` | `60` | HTTP timeout (seconds) for non-download requests. |
-| `SUPOCLIP_USER_ID` | – | Self-host only: authenticate by user id (see below). |
-| `SUPOCLIP_AUTH_SECRET` | – | Self-host only: backend `BACKEND_AUTH_SECRET` for HMAC signing. |
-| `SUPOCLIP_MCP_TRANSPORT` | `stdio` | `stdio`, or `http` to serve Streamable HTTP and SSE (`sse` and `streamable-http` mean the same as `http`). |
-| `SUPOCLIP_MCP_HOST` / `SUPOCLIP_MCP_PORT` | `127.0.0.1` / `9100` | Listen address for `http`. |
-| `SUPOCLIP_MCP_PUBLIC_URL` | `http://HOST:PORT` | Public base URL (including any mount path), shown in setup help and errors. |
-| `SUPOCLIP_MCP_REQUIRE_BEARER_AUTH` | `false` | Require each client's own API key as a Bearer token. |
-| `SUPOCLIP_MCP_MOUNT_PATH` | `/` | Serve every route under this prefix (OAuth discovery assumes `/`). |
+| `REELLOOM_API_KEY` | – | Your API key (stdio; recommended auth). |
+| `REELLOOM_API_URL` | `https://api.reelloom.example.com` | Backend base URL. Set for self-hosting. |
+| `REELLOOM_APP_URL` | `https://reelloom.example.com` | Web app, used in links to create keys and pick a plan. |
+| `REELLOOM_DOWNLOAD_DIR` | `./reelloom-downloads` | Where downloaded/exported clips are written. |
+| `REELLOOM_TIMEOUT` | `60` | HTTP timeout (seconds) for non-download requests. |
+| `REELLOOM_USER_ID` | – | Self-host only: authenticate by user id (see below). |
+| `REELLOOM_AUTH_SECRET` | – | Self-host only: backend `BACKEND_AUTH_SECRET` for HMAC signing. |
+| `REELLOOM_MCP_TRANSPORT` | `stdio` | `stdio`, or `http` to serve Streamable HTTP and SSE (`sse` and `streamable-http` mean the same as `http`). |
+| `REELLOOM_MCP_HOST` / `REELLOOM_MCP_PORT` | `127.0.0.1` / `9100` | Listen address for `http`. |
+| `REELLOOM_MCP_PUBLIC_URL` | `http://HOST:PORT` | Public base URL (including any mount path), shown in setup help and errors. |
+| `REELLOOM_MCP_REQUIRE_BEARER_AUTH` | `false` | Require each client's own API key as a Bearer token. |
+| `REELLOOM_MCP_MOUNT_PATH` | `/` | Serve every route under this prefix (OAuth discovery assumes `/`). |
 | `MCP_OAUTH_SECRET` | – | Shared with the backend. With bearer auth on, turns on OAuth sign-in for connectors. |
 
 ### Self-hosting auth
 
 If you run your own backend you have three options:
 
-- **API key** (same as hosted): create a key and set `SUPOCLIP_API_KEY`.
-- **Signed headers**: set `SUPOCLIP_USER_ID` + `SUPOCLIP_AUTH_SECRET` (your
+- **API key** (same as hosted): create a key and set `REELLOOM_API_KEY`.
+- **Signed headers**: set `REELLOOM_USER_ID` + `REELLOOM_AUTH_SECRET` (your
   backend's `BACKEND_AUTH_SECRET`).
 - **Unsigned**: if the backend runs with `ALLOW_UNSIGNED_BACKEND_AUTH=true`,
-  just set `SUPOCLIP_USER_ID`.
+  just set `REELLOOM_USER_ID`.
 
 Auth precedence is: API key → signed headers → unsigned user id.
 
 ## Hosting the HTTP server
 
-`SUPOCLIP_MCP_TRANSPORT=http` serves both transports from one process:
+`REELLOOM_MCP_TRANSPORT=http` serves both transports from one process:
 
 | Path | What |
 |------|------|
@@ -196,17 +196,17 @@ Auth precedence is: API key → signed headers → unsigned user id.
 | `/.well-known/oauth-protected-resource` (also `/mcp`, `/sse` suffixes), `/.well-known/oauth-authorization-server`, `/register`, `/authorize`, `/token` | OAuth for connectors, when `MCP_OAUTH_SECRET` is set (see [docs/mcp-oauth.md](../docs/mcp-oauth.md)) |
 
 ```bash
-SUPOCLIP_API_URL=https://api.supoclip.com \
-SUPOCLIP_MCP_TRANSPORT=http \
-SUPOCLIP_MCP_HOST=0.0.0.0 \
-SUPOCLIP_MCP_PORT=9100 \
-SUPOCLIP_MCP_PUBLIC_URL=https://mcp.supoclip.com \
-SUPOCLIP_MCP_REQUIRE_BEARER_AUTH=true \
-supoclip-mcp
+REELLOOM_API_URL=https://api.reelloom.example.com \
+REELLOOM_MCP_TRANSPORT=http \
+REELLOOM_MCP_HOST=0.0.0.0 \
+REELLOOM_MCP_PORT=9100 \
+REELLOOM_MCP_PUBLIC_URL=https://mcp.reelloom.example.com \
+REELLOOM_MCP_REQUIRE_BEARER_AUTH=true \
+reelloom-mcp
 ```
 
-With `SUPOCLIP_MCP_REQUIRE_BEARER_AUTH=true` every path except `/`, `/health`
-and the help pages needs a SupoClip API key (`Authorization: Bearer sk_...`,
+With `REELLOOM_MCP_REQUIRE_BEARER_AUTH=true` every path except `/`, `/health`
+and the help pages needs a ReelLoom API key (`Authorization: Bearer sk_...`,
 or `x-api-key`), checked against the backend the same way on both transports.
 Behind a reverse proxy, pass the `Authorization` header through and turn off
 response buffering (`proxy_buffering off` in nginx) so streams flush.
@@ -216,7 +216,7 @@ With Docker Compose, the `mcp` service runs this mode by default and binds to
 
 ## Workflows
 
-`supoclip_create_clip_task` makes highlights by default. Pass `workflow` for
+`reelloom_create_clip_task` makes highlights by default. Pass `workflow` for
 something else:
 
 | `workflow` | Makes | `clip_length` sets |
@@ -238,35 +238,35 @@ with the same rules as the API; `topic` with a workflow other than `topic`, or
 `part_count` with a workflow other than `series`, is an error rather than
 silently ignored.
 
-Workflows may be gated per account: call `supoclip_list_workflows` first. When
+Workflows may be gated per account: call `reelloom_list_workflows` first. When
 it reports `enabled: false`, only plain highlights without instructions work
 (otherwise the API answers 403 `WORKFLOW_NOT_AVAILABLE`).
 
 A workflow that cannot deliver fails the task instead of padding it, and the
-minutes are refunded. `supoclip_get_task` then shows `status: "error"` and an
+minutes are refunded. `reelloom_get_task` then shows `status: "error"` and an
 `error_code`: `topic_not_found` (with `workflow_plan.error.details.suggested_topics`
 to try instead), `source_too_short`, `no_story`, `recap_unsupported`,
 `trailer_unbuildable`, `transcript_untimed`, or the retryable
 `analysis_incomplete`, `plan_failed` and `render_incomplete`
-(use `supoclip_resume_task`). Series clips carry `part_number`; every workflow
+(use `reelloom_resume_task`). Series clips carry `part_number`; every workflow
 clip carries `workflow_role` and `workflow_meta`.
 
 ## Example prompts
 
-- "Use supoclip to make clips from https://youtu.be/… with the hormozi caption template, then wait for it and download the top clip."
+- "Use reelloom to make clips from https://youtu.be/… with the hormozi caption template, then wait for it and download the top clip."
 - "Turn https://youtu.be/… into a 5-part series and download the parts in order."
 - "Find every moment about pricing in https://youtu.be/…; if the topic isn't covered, try the first suggested topic."
 - "Make a one-minute recap of https://youtu.be/… focused on the money advice."
-- "List my recent supoclip tasks and show the virality scores of the latest one's clips."
+- "List my recent reelloom tasks and show the virality scores of the latest one's clips."
 - "Export clip <id> from task <id> as a TikTok preset."
 
 ## License
 
-AGPL-3.0-or-later, matching the SupoClip project.
+AGPL-3.0-or-later, matching the ReelLoom project.
 
 ### Clip length
 
-`supoclip_create_clip_task` accepts `clip_length`: `auto` (default, 15–60s),
+`reelloom_create_clip_task` accepts `clip_length`: `auto` (default, 15–60s),
 `short` (15–30s), `medium` (30–60s), or `long` (1–2 min). This controls the
 selection range and rendering limit. Removing pauses and filler words can
 shorten the finished clips. For a series it sets each part's length (auto
