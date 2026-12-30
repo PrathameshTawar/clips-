@@ -24,9 +24,10 @@ export function SiteFooter() {
           <p className="mt-3 max-w-xs text-xs leading-6 text-muted-foreground">
             {t("footer.tagline")}
           </p>
-          <div className="mt-4 flex gap-4 text-xs text-muted-foreground">
+          <div className="mt-4 flex flex-wrap gap-4 text-xs text-muted-foreground">
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={linkClassName}>{t("footer.github")}</a>
             <span>&copy; {new Date().getFullYear()} {COMPANY_NAME}</span>
+            <span>Built on <a href="https://github.com/FujiwaraChoki/supoclip" target="_blank" rel="noopener noreferrer" className={linkClassName}>SupoClip</a> (AGPL-3.0)</span>
           </div>
         </div>
         <nav aria-label="Product">
