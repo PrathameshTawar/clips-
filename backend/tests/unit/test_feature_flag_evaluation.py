@@ -77,10 +77,10 @@ def workflows_for_all():
     ("headers", "expected"),
     [
         ({}, "web"),
-        ({"x-supoclip-client": "ios"}, "ios"),
-        ({"X-SupoClip-Client": " iOS "}, "ios"),
-        ({"x-supoclip-client": "web"}, "web"),
-        ({"x-supoclip-client": "android"}, "web"),
+        ({"x-reelloom-client": "ios"}, "ios"),
+        ({"X-ReelLoom-Client": " iOS "}, "ios"),
+        ({"x-reelloom-client": "web"}, "web"),
+        ({"x-reelloom-client": "android"}, "web"),
         ({"authorization": "Bearer sk_test"}, "web"),
     ],
 )
