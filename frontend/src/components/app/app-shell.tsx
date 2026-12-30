@@ -100,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {!compact && "ReelLoom"}
         </Link>
 
-        <SidebarLink compact={compact} href="/" label={t("nav.newGeneration")} shortcut="N" className="mb-4 mt-1 bg-foreground text-background hover:bg-foreground/90 hover:text-background">
+        <SidebarLink compact={compact} href="/" label={t("nav.newGeneration")} shortcut="N" className="mb-4 mt-1 bg-brand text-brand-foreground shadow-sm hover:bg-brand/90 hover:text-brand-foreground">
           <Plus className="size-4" />
         </SidebarLink>
 
