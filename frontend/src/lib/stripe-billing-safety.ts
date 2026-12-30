@@ -163,7 +163,7 @@ export async function resolveBillingRisk(
   const customerId = stripeObjectId(charge.customer);
   if (!customerId) return null;
   // Top-ups have separate revocation and must never cancel a subscription.
-  if (charge.metadata.shiori_kind === "usage_topup")
+  if (charge.metadata.reelloom_kind === "usage_topup")
     return { charge, customerId };
   const legacy = charge as Stripe.Charge & { invoice?: unknown };
   let invoiceId = stripeObjectId(legacy.invoice);

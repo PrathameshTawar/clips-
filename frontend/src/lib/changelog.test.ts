@@ -70,6 +70,6 @@ describe("repository changelog", () => {
     expect(text).toMatch(/\$9\.99/);
     expect(text).toMatch(/Sonnet/);
     expect(markdown).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-    expect(markdown).not.toMatch(/shiori/i);
+    expect(markdown).not.toMatch(/reelloom/i);
   });
 });
